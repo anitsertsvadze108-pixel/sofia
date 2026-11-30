@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ka"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YASSOU! — ბერძნული ენა</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@600&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--iv:#FAF8F3;--ae:#2865A5;--me:#5B9BCB;--sd:#E9E0D2;--nv:#202D40;--w:#fff;--ok:#2f7d57;--no:#b4443a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--iv);color:var(--nv);font:16px/1.65 'Noto Sans Georgian','Segoe UI',sans-serif;display:flex;min-height:100vh}
+h1,h2,h3,.gr{font-family:'Noto Serif','Noto Serif Georgian',Georgia,serif}
+h1{font-size:2rem;margin:0 0 .3rem}h2{font-size:1.4rem;margin:1.5rem 0 .6rem}h3{margin:.2rem 0}
+nav{width:236px;flex:none;background:var(--nv);color:var(--iv);padding:26px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{font:700 1.5rem 'Noto Serif',serif;padding:0 10px 2px}.logo small{display:block;font:400 .8rem 'Noto Sans Georgian';color:var(--me)}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#cfd8e6;font:inherit;padding:10px 12px;margin-top:4px;border-radius:8px;cursor:pointer}
+nav button:hover{background:#2c3b52}nav button.on{background:var(--ae);color:#fff}
+main{flex:1;padding:34px clamp(16px,4vw,48px);max-width:1000px;min-width:0}
+.card{background:var(--w);border:1px solid var(--sd);border-radius:12px;padding:18px 20px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.stat b{display:block;font:700 1.9rem 'Noto Serif',serif;color:var(--ae)}
+.btn{background:var(--ae);color:#fff;border:0;border-radius:8px;padding:9px 16px;font:inherit;cursor:pointer}
+.btn:hover{background:#1f5288}.btn.alt{background:var(--sd);color:var(--nv)}.btn.alt:hover{background:#ddd2c0}
+.ic{background:none;border:1px solid var(--sd);border-radius:8px;padding:3px 9px;cursor:pointer;color:var(--ae);font-size:.95rem}
+.ic.on{background:var(--ae);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--me);outline-offset:2px}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid var(--sd);border-radius:8px;background:#fff;color:var(--nv)}
+textarea{width:100%;min-height:160px}
+.bar{height:10px;background:var(--sd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--me)}
+.wk{display:flex;gap:10px;align-items:flex-end;height:110px}.wk div{flex:1;text-align:center;font-size:.75rem}.wk i{display:block;background:var(--ae);border-radius:4px 4px 0 0;min-height:3px}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--sd);padding:8px 6px;text-align:left}
+.big{font:700 2.6rem 'Noto Serif',serif;color:var(--ae)}.pr{color:#6a7a90;font-size:.9rem}.mut{color:#6a7a90}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#fff;border:1px solid var(--sd);border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--me)}.opt.good{background:#e4f2ea;border-color:var(--ok)}.opt.bad{background:#f7e4e1;border-color:var(--no)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.flip{perspective:900px;height:230px;max-width:460px;margin:14px 0}.flip>div{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flip.f>div{transform:rotateY(180deg)}.face{position:absolute;inset:0;backface-visibility:hidden;background:#fff;border:1px solid var(--sd);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px}
+.face.b{transform:rotateY(180deg);background:var(--nv);color:var(--iv)}
+.gm{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:480px}
+.mc{height:78px;border:1px solid var(--sd);border-radius:10px;background:var(--ae);color:#fff;font:inherit;font-size:.95rem;cursor:pointer;padding:4px}
+.mc.up{background:#fff;color:var(--nv)}.mc.done{background:#e4f2ea;color:var(--ok);cursor:default}
+.pick{outline:3px solid var(--me)}.dn{opacity:.35;pointer-events:none}
+.badge{opacity:.35}.badge.got{opacity:1;border-color:var(--ae)}
+@media(max-width:760px){body{flex-direction:column}
+nav{width:100%;height:auto;position:fixed;bottom:0;left:0;z-index:5;display:flex;padding:6px;overflow-x:auto}.logo{display:none}
+nav button{white-space:nowrap;width:auto;margin:0 2px;padding:9px 11px;font-size:.88rem}main{padding-bottom:90px}.gm{grid-template-columns:repeat(3,1fr)}}
+@media(prefers-reduced-motion:reduce){.flip>div{transition:none}}
+</style></head><body>
+<nav id="nav"></nav><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const S=Object.assign({learned:{},fav:{},know:{},lessons:{},days:{},notes:'',quiz:[0,0],alpha:0},JSON.parse(localStorage.getItem('yassou')||'{}'));
+const save=()=>localStorage.setItem('yassou',JSON.stringify(S));
+const day=(d=new Date())=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const act=(n=1)=>{S.days[day()]=(S.days[day()]||0)+n;save()};
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const say=(t,slow)=>{if(!window.speechSynthesis)return alert('თქვენი ბრაუზერი ხმოვან გახმოვანებას არ უჭერს მხარს.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='el-GR';u.rate=slow?.5:.9;speechSynthesis.speak(u)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say,b.dataset.slow)}});
+const streak=()=>{let n=0,d=new Date();if(!S.days[day(d)])d.setDate(d.getDate()-1);while(S.days[day(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const sp=(g,slow)=>`<button class="ic" data-say="${g}" ${slow?'data-slow="1"':''} aria-label="მოსმენა">${slow?'🐢':'🔊'}</button>`;
+
+/* ---------- DATA ---------- */
+// Greek | Georgian | Georgian pronunciation | category  (nouns carry their article)
+const W=`Γεια σου|გამარჯობა (არაფორმალური)|ია სუ|მისალმება
+Καλημέρα|დილა მშვიდობისა|კალიმერა|მისალმება
+Καλησπέρα|საღამო მშვიდობისა|კალისპერა|მისალმება
+Καληνύχτα|ღამე მშვიდობისა|კალინიხტა|მისალმება
+Ευχαριστώ|გმადლობთ|ეფხარისტო|მისალმება
+Παρακαλώ|თუ შეიძლება / არაფრის|პარაკალო|მისალმება
+Συγγνώμη|უკაცრავად, ბოდიში|სიღნომი|მისალმება
+Ναι|დიახ|ნე|მისალმება
+Όχι|არა|ოხი|მისალმება
+Αντίο|ნახვამდის|ანდიო|მისალმება
+η μητέρα|დედა|მიტერა|ოჯახი
+ο πατέρας|მამა|პატერასი|ოჯახი
+ο αδελφός|ძმა|ადელფოს|ოჯახი
+η αδελφή|და|ადელფი|ოჯახი
+το παιδί|ბავშვი, შვილი|პედი|ოჯახი
+ο φίλος|მეგობარი (მამრ.)|ფილოს|ოჯახი
+η φίλη|მეგობარი (მდედრ.)|ფილი|ოჯახი
+το νερό|წყალი|ნერო|საკვები
+το ψωμί|პური|პსომი|საკვები
+ο καφές|ყავა|კაფეს|საკვები
+το τυρί|ყველი|ტირი|საკვები
+το γάλα|რძე|ღალა|საკვები
+το κρέας|ხორცი|კრეას|საკვები
+το ψάρι|თევზი|ფსარი|საკვები
+το μήλο|ვაშლი|მილო|საკვები
+το κρασί|ღვინო|კრასი|საკვები
+η σαλάτα|სალათა|სალატა|საკვები
+το αεροδρόμιο|აეროპორტი|აეროðრომიო|მოგზაურობა
+το ξενοδοχείο|სასტუმრო|ქსენოðოხიო|მოგზაურობა
+ο δρόμος|გზა, ქუჩა|ðრომოს|მოგზაურობა
+το σπίτι|სახლი|სპიტი|მოგზაურობა
+το σχολείο|სკოლა|სხოლიო|მოგზაურობა
+η πόλη|ქალაქი|პოლი|მოგზაურობა
+η θάλασσα|ზღვა|θალასა|მოგზაურობა
+το αυτοκίνητο|მანქანა|აფტოკინიტო|მოგზაურობა
+σήμερα|დღეს|სიმერა|დრო
+αύριο|ხვალ|ავრიო|დრო
+χθες|გუშინ|ხთეს|დრო
+η μέρα|დღე|მერა|დრო
+η νύχτα|ღამე|ნიხტა|დრო
+η ώρα|საათი, დრო|ორა|დრო
+ένα|ერთი|ენა|რიცხვები
+δύο|ორი|ðიო|რიცხვები
+τρία|სამი|ტრია|რიცხვები
+τέσσερα|ოთხი|ტესერა|რიცხვები
+πέντε|ხუთი|პენდე|რიცხვები
+έξι|ექვსი|ექსი|რიცხვები
+επτά|შვიდი|ეპტა|რიცხვები
+οκτώ|რვა|ოხტო|რიცხვები
+εννέα|ცხრა|ენეა|რიცხვები
+δέκα|ათი|ðეკა|რიცხვები
+είμαι|ვარ (ყოფნა)|იმე|ზმნები
+έχω|მაქვს|ეხო|ზმნები
+θέλω|მინდა|θელო|ზმნები
+μιλάω|ვლაპარაკობ|მილაო|ზმნები
+τρώω|ვჭამ|ტროო|ზმნები
+πίνω|ვსვამ|პინო|ზმნები
+μένω|ვცხოვრობ, ვრჩები|მენო|ზმნები
+αγαπάω|მიყვარს|აღაპაო|ზმნები
+χαρούμενος|ბედნიერი, მხიარული|ხარუმენოს|ემოციები
+λυπημένος|მოწყენილი|ლიპიმენოს|ემოციები`.split('\n').map(l=>{const a=l.split('|');return{g:a[0],k:a[1],p:a[2],c:a[3]}});
+const CATS=[...new Set(W.map(w=>w.c))];
+
+// letter | name | Georgian sound | example | translation | pronunciation
+const A=`Αα|Alpha|ა|αγάπη|სიყვარული|აღაპი
+Ββ|Vita|ვ|βιβλίο|წიგნი|ვივლიო
+Γγ|Gamma|ღ (ე, ი-ს წინ — „ი“-სებრი)|γάτα|კატა|ღატა
+Δδ|Delta|ð (ინგლ. this-ის th)|δέντρο|ხე|ðენდრო
+Εε|Epsilon|ე|ελιά|ზეთისხილი|ელია
+Ζζ|Zita|ზ|ζάχαρη|შაქარი|ზახარი
+Ηη|Ita|ი|ήλιος|მზე|ილიოს
+Θθ|Thita|θ (ინგლ. think-ის th)|θάλασσα|ზღვა|θალასა
+Ιι|Iota|ი|ιστορία|ისტორია|ისტორია
+Κκ|Kappa|კ|καφές|ყავა|კაფეს
+Λλ|Lamda|ლ|λεμόνι|ლიმონი|ლემონი
+Μμ|Mi|მ|μήλο|ვაშლი|მილო
+Νν|Ni|ნ|νερό|წყალი|ნერო
+Ξξ|Xi|ქს|ξενοδοχείο|სასტუმრო|ქსენოðოხიო
+Οο|Omikron|ო|όνομα|სახელი|ონომა
+Ππ|Pi|პ|πατάτα|კარტოფილი|პატატა
+Ρρ|Ro|რ|ρολόι|საათი (მაჯის)|როლოი
+Σσς|Sigma|ს|σπίτι|სახლი|სპიტი
+Ττ|Taf|ტ|τραπέζι|მაგიდა|ტრაპეზი
+Υυ|Ipsilon|ი|ύπνος|ძილი|იპნოს
+Φφ|Fi|ფ|φως|სინათლე|ფოს
+Χχ|Hi|ხ (ე, ი-ს წინ უფრო რბილი)|χέρι|ხელი|ხერი
+Ψψ|Psi|პს|ψωμί|პური|პსომი
+Ωω|Omega|ო|ωκεανός|ოკეანე|ოკეანოს`.split('\n').map(l=>{const a=l.split('|');return{l:a[0],n:a[1],s:a[2],g:a[3],k:a[4],p:a[5]}});
+
+const P=(g,k,p)=>`<tr><td class="gr">${g}</td><td>${k}<div class="pr">${p}</div></td><td>${sp(g)}</td></tr>`;
+const T=(rows)=>`<table>${rows}</table>`;
+const L=[
+{t:'მისალმება და გაცნობა',o:['მისალმების ძირითადი ფრაზები','საკუთარი თავის წარდგენა'],
+ h:()=>T(P('Γεια σου!','გამარჯობა','ია სუ')+P('Καλημέρα','დილა მშვიდობისა','კალიმერა')+P('Καλησπέρα','საღამო მშვიდობისა','კალისპერა')+P('Με λένε Άννα.','მე მქვია ანა.','მე ლენე ანა')+P('Πώς σε λένε;','რა გქვია?','პოს სე ლენე')+P('Χαίρω πολύ.','სასიამოვნოა (გაცნობისას).','ხერო პოლი')+P('Ευχαριστώ.','გმადლობთ.','ეფხარისტო'))+'<p class="mut">ბერძნულში <b>Γεια σου</b> მეგობარს ეუბნებიან, უფროსს ან უცნობს — <b>Γεια σας</b>.</p>',
+ q:[{q:'რას ნიშნავს Καλημέρα?',o:['დილა მშვიდობისა','საღამო მშვიდობისა','ნახვამდის','გმადლობთ'],a:0},{q:'როგორ ითქმის „გმადლობთ“?',o:['Ευχαριστώ','Παρακαλώ','Συγγνώμη','Αντίο'],a:0},{q:'რას ნიშნავს Πώς σε λένε;',o:['რა გქვია?','საიდან ხარ?','როგორ ხარ?','სად ცხოვრობ?'],a:0}]},
+{t:'ზმნა Είμαι (ყოფნა)',o:['Είμαι-ს უღლება','წინადადებები ზმნით Είμαι'],
+ h:()=>T(P('εγώ είμαι','მე ვარ','იმე')+P('εσύ είσαι','შენ ხარ','ისე')+P('αυτός / αυτή / αυτό είναι','ის არის','ინე')+P('εμείς είμαστε','ჩვენ ვართ','იმასტე')+P('εσείς είστε','თქვენ ხართ','ისტე')+P('αυτοί είναι','ისინი არიან','ინე'))+'<p class="mut">ბერძნულში ნაცვალსახელი ჩვეულებრივ გამოტოვებენ: <b>Είμαι φοιτητής</b> = „სტუდენტი ვარ“ (<i>იმე ფითიტის</i>). <b>Είμαι από τη Γεωργία</b> = „საქართველოდან ვარ“.</p>',
+ q:[{q:'Εγώ ___ από τη Γεωργία.',o:['είμαι','είσαι','είναι','είστε'],a:0},{q:'Εμείς ___ φίλοι.',o:['είμαστε','είμαι','είστε','είναι'],a:0},{q:'Αυτός ___ φοιτητής.',o:['είναι','είμαι','είσαι','είμαστε'],a:0}]},
+{t:'ზმნა Έχω (ყოლა)',o:['Έχω-ს უღლება','ფრაზები „მაქვს / მყავს“'],
+ h:()=>T(P('εγώ έχω','მე მაქვს','ეხო')+P('εσύ έχεις','შენ გაქვს','ეხის')+P('αυτός / αυτή έχει','მას აქვს','ეხი')+P('εμείς έχουμε','ჩვენ გვაქვს','ეხუმე')+P('εσείς έχετε','თქვენ გაქვთ','ეხეტე')+P('αυτοί έχουν','მათ აქვთ','ეხუნ'))+T(P('Έχω μια αδελφή.','მყავს და.','ეხო მია ადელფი')+P('Έχω ένα παιδί.','მყავს ერთი შვილი.','ეხო ენა პედი')),
+ q:[{q:'Εσύ ___ νερό;',o:['έχεις','έχω','έχει','έχουν'],a:0},{q:'Αυτοί ___ σπίτι.',o:['έχουν','έχω','έχετε','έχουμε'],a:0},{q:'რას ნიშნავს Έχω ένα παιδί?',o:['მყავს ერთი შვილი','მინდა ბავშვი','ვარ ბავშვი','მიყვარს ბავშვი'],a:0}]},
+{t:'სახელები და არტიკლები',o:['სამი გვარი: ο, η, το','სახელის გვარის ამოცნობა'],
+ h:()=>T(P('ο φίλος','მეგობარი — მამრობითი (ο)','ო ფილოს')+P('η μητέρα','დედა — მდედრობითი (η)','ი მიტერა')+P('το παιδί','ბავშვი — საშუალო (το)','ტო პედი'))+'<p>მრავლობითში: <b>οι φίλοι, οι μητέρες, τα παιδιά</b>. ქართულს არტიკლი არ აქვს, ამიტომ ბერძნული სიტყვა <b>არტიკლით</b> დაიმახსოვრე.</p><p class="mut">მინიშნება: -ος ხშირად მამრობითია; -α, -η — მდედრობითი; -ο, -ι, -μα — საშუალო.</p>',
+ q:[{q:'___ μητέρα',o:['η','ο','το','οι'],a:0},{q:'___ νερό',o:['το','ο','η','οι'],a:0},{q:'___ φίλος',o:['ο','η','το','τα'],a:0}]},
+{t:'რიცხვები 1–10',o:['რიცხვები 1-დან 10-მდე','რიცხვების გამოყენება'],
+ h:()=>T(P('ένα','1 — ერთი','ენა')+P('δύο','2 — ორი','ðიო')+P('τρία','3 — სამი','ტრია')+P('τέσσερα','4 — ოთხი','ტესერა')+P('πέντε','5 — ხუთი','პენდე')+P('έξι','6 — ექვსი','ექსი')+P('επτά','7 — შვიდი','ეპტა')+P('οκτώ','8 — რვა','ოხტო')+P('εννέα','9 — ცხრა','ენეა')+P('δέκα','10 — ათი','ðეკა')),
+ q:[{q:'რას ნიშნავს πέντε?',o:['ხუთი','ექვსი','ოთხი','ათი'],a:0},{q:'როგორ ითქმის „რვა“?',o:['οκτώ','εννέα','επτά','έξι'],a:0},{q:'რომელი რიცხვია δέκα?',o:['10','4','7','2'],a:0}]},
+{t:'კაფეში შეკვეთა',o:['თავაზიანი შეკვეთა','ფასისა და ანგარიშის კითხვა'],
+ h:()=>T(P('Έναν καφέ, παρακαλώ.','ერთი ყავა, თუ შეიძლება.','ენან კაფე პარაკალო')+P('Ένα νερό, παρακαλώ.','ერთი წყალი, თუ შეიძლება.','ენა ნერო პარაკალო')+P('Θέλω ένα τυρί.','მინდა ერთი ყველი.','θელო ენა ტირი')+P('Πόσο κάνει;','რა ღირს?','პოსო კანი')+P('Ο λογαριασμός, παρακαλώ.','ანგარიში, თუ შეიძლება.','ო ლოღარიასმოს პარაკალო')),
+ q:[{q:'რას ნიშნავს Πόσο κάνει;',o:['რა ღირს?','სად არის?','რა გქვია?','რომელი საათია?'],a:0},{q:'როგორ ვთხოვოთ ანგარიში?',o:['Ο λογαριασμός, παρακαλώ.','Ένα νερό, παρακαλώ.','Θέλω ένα τυρί.','Γεια σου!'],a:0},{q:'რას ნიშნავს Ένα νερό, παρακαλώ?',o:['ერთი წყალი, თუ შეიძლება','ერთი ყავა, თუ შეიძლება','მინდა პური','ანგარიში, თუ შეიძლება'],a:0}]},
+{t:'კვირის დღეები',o:['კვირის შვიდი დღე','დღეების გამოყენება'],
+ h:()=>T(P('Δευτέρα','ორშაბათი','ðეფტერა')+P('Τρίτη','სამშაბათი','ტრიტი')+P('Τετάρτη','ოთხშაბათი','ტეტარტი')+P('Πέμπτη','ხუთშაბათი','პემპტი')+P('Παρασκευή','პარასკევი','პარასკევი')+P('Σάββατο','შაბათი','სავატო')+P('Κυριακή','კვირა','კირიაკი')),
+ q:[{q:'რას ნიშნავს Σάββατο?',o:['შაბათი','კვირა','ორშაბათი','პარასკევი'],a:0},{q:'როგორ ითქმის „კვირა“ (დღე)?',o:['Κυριακή','Τρίτη','Πέμπτη','Δευτέρα'],a:0},{q:'რას ნიშნავს Δευτέρα?',o:['ორშაბათი','სამშაბათი','ოთხშაბათი','ხუთშაბათი'],a:0}]}
+];
+
+/* ---------- QUIZ ENGINE ---------- */
+function quiz(el,items,done){let i=0,sc=0;(function show(){const it=items[i];
+ el.innerHTML=`<div class="card"><div class="mut">კითხვა ${i+1} / ${items.length}</div><h3 class="gr">${it.q}</h3>${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}<div id="fb"></div></div>`;
+ el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const j=+b.dataset.j,ok=j===it.a;if(ok)sc++;
+  el.querySelectorAll('.opt').forEach(x=>{x.disabled=1;if(+x.dataset.j===it.a)x.classList.add('good')});if(!ok)b.classList.add('bad');
+  $('#fb').innerHTML=`<p><b>${ok?'სწორია!':'არასწორია.'}</b>${it.e?' '+it.e:ok?'':' სწორი პასუხი: '+it.o[it.a]}</p><button class="btn" id="nx">${i+1<items.length?'შემდეგი':'შედეგი'}</button>`;
+  $('#nx').onclick=()=>{i++;if(i<items.length)show();else{S.quiz[0]+=sc;S.quiz[1]+=items.length;act(items.length);save();done(sc)}}})})()}
+
+/* ---------- VIEWS ---------- */
+const NAV=[['home','მთავარი'],['alpha','ანბანი'],['lessons','გაკვეთილები'],['vocab','ლექსიკონი'],['flash','ბარათები'],['daily','დღის გამოწვევა'],['speak','მოსმენა და საუბარი'],['games','თამაშები'],['notes','ჩემი რვეული'],['prog','პროგრესი']];
+$('#nav').innerHTML='<div class="logo">YASSOU!<small>Γεια σου!</small></div>'+NAV.map(n=>`<button data-v="${n[0]}">${n[1]}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
+function go(v,arg){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0);V[v](arg)}
+const nL=()=>Object.keys(S.lessons).length,nW=()=>Object.keys(S.learned).length;
+const level=()=>nL()>=L.length?'A1 — დასრულებულია':'A1 — დამწყები';
+const V={};
+
+V.home=()=>{const t=S.days[day()]||0,goal=10,next=L.findIndex((_,i)=>!S.lessons[i]);
+ const wk=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return[['კვ','ორ','სამ','ოთხ','ხუთ','პარ','შაბ'][d.getDay()],S.days[day(d)]||0]});const mx=Math.max(5,...wk.map(x=>x[1]));
+ const rec=Object.keys(S.learned).slice(-4).reverse();
+ app.innerHTML=`<h1 class="gr">Γεια σου! გამარჯობა!</h1><p class="mut">ისწავლე თანამედროვე ბერძნული ნაბიჯ-ნაბიჯ — ანბანიდან პირველ საუბრამდე.</p>
+ <div class="grid"><div class="card stat"><b>${level().split(' ')[0]}</b>დონე</div><div class="card stat"><b>${streak()}</b>დღე ზედიზედ</div><div class="card stat"><b>${nW()}</b>ნასწავლი სიტყვა</div><div class="card stat"><b>${nL()}/${L.length}</b>გაკვეთილი</div></div>
+ <div class="card"><b>დღევანდელი მიზანი</b> — ${Math.min(t,goal)} / ${goal} აქტივობა<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,t*100/goal)}%"></i></div></div>
+ <div class="card"><b>რეკომენდებული შემდეგი ნაბიჯი</b><p>${next<0?'ყველა ხელმისაწვდომი გაკვეთილი დასრულებულია. გაიმეორე ბარათები ან ითამაშე.':'გაკვეთილი '+(next+1)+': '+L[next].t}</p><button class="btn" id="nx">${next<0?'ბარათები':'დაიწყე'}</button></div>
+ <div class="card"><b>კვირის აქტივობა</b><div class="wk" style="margin-top:10px">${wk.map(x=>`<div><i style="height:${x[1]*80/mx}px"></i>${x[0]}</div>`).join('')}</div></div>
+ <div class="card"><b>ბოლოს ნასწავლი სიტყვები</b><p>${rec.length?rec.map(g=>`<span class="gr">${g}</span>`).join(' · '):'ჯერ არცერთი. გახსენი ლექსიკონი და მონიშნე ✓.'}</p></div>`;
+ $('#nx').onclick=()=>next<0?go('flash'):go('lessons',next)};
+
+V.alpha=()=>{const dp=[['αι','ე','παιδί'],['ει','ი','είμαι'],['οι','ი','οικογένεια'],['ου','უ','ουρανός'],['μπ','ბ (სიტყვის დასაწყისში)','μπίρα'],['ντ','დ (სიტყვის დასაწყისში)','ντομάτα'],['γκ','გ','γκάζι'],['τσ','ც','τσάι'],['τζ','ჯ','τζάκι']];
+ app.innerHTML=`<h1 class="gr">ბერძნული ანბანი</h1><p class="mut">24 ასო. დააჭირე ბარათს და მოისმინე მაგალითი.</p>
+ <div class="grid">${A.map(a=>`<div class="card" style="margin:0"><div class="row"><span class="big gr">${a.l}</span><span class="sp"></span>${sp(a.g)}</div><b>${a.n}</b><br>ხმა: ${a.s}<div class="gr" style="margin-top:6px">${a.g} <span class="pr">${a.p}</span></div><div class="pr">${a.k}</div></div>`).join('')}</div>
+ <h2 class="gr">ორასოიანი ხმები</h2><div class="card">${T(dp.map(d=>`<tr><td class="gr">${d[0]}</td><td>${d[1]}</td><td class="gr">${d[2]} ${sp(d[2])}</td></tr>`).join(''))}</div>
+ <h2 class="gr">მახვილი და σ / ς</h2><div class="card"><p><b>τόνος (΄)</b> აჩვენებს მახვილიან მარცვალს და აუცილებელია ყველა 2+ მარცვლიან სიტყვაში: <span class="gr">πόλη</span> (ქალაქი), <span class="gr">πολύ</span> (ბევრი).</p><p><b>σ</b> წერია სიტყვის დასაწყისსა და შუაში, <b>ς</b> — მხოლოდ სიტყვის ბოლოს: <span class="gr">σχολείο, καφές</span>.</p><p><b>გავრცელებული შეცდომები:</b> η, ι, υ ყველა „ი“-ა; ο და ω ორივე „ო“-ა; <b>β</b> ვ-ა და არა ბ; <b>ρ</b> ენის წვერით გამოითქმის.</p></div>
+ <h2 class="gr">ანბანის ტესტი</h2><div id="q"></div>`;
+ const it=sh(A).slice(0,10).map(a=>{const w=sh(A.filter(x=>x!==a)).slice(0,3).map(x=>x.n);return{q:'რა ჰქვია ამ ასოს: '+a.l+' ?',o:sh([a.n,...w]),a:0,e:''}});it.forEach(x=>{const c=x.o[0];x.a=x.o.indexOf(A.find(a=>x.q.includes(a.l+' ')).n)});
+ quiz($('#q'),it,sc=>{S.alpha=Math.max(S.alpha,sc);save();$('#q').innerHTML=`<div class="card"><h3>შედეგი: ${sc} / 10</h3><button class="btn" onclick="V.alpha()">თავიდან</button></div>`})};
+
+V.lessons=i=>{if(i===undefined){app.innerHTML=`<h1 class="gr">გაკვეთილები — A1</h1><p class="mut">B1–C2 დონეები შემდეგ ვერსიაში დაემატება.</p>`+L.map((l,j)=>`<div class="card row"><div class="sp"><b>გაკვეთილი ${j+1}. ${l.t}</b><div class="mut">${l.o.join(' · ')}</div></div>${S.lessons[j]?'<span style="color:var(--ok)">✓ დასრულებულია</span>':''}<button class="btn" data-l="${j}">გახსნა</button></div>`).join('');app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>V.lessons(+b.dataset.l));return}
+ const l=L[i];app.innerHTML=`<button class="btn alt" id="bk">← გაკვეთილები</button><h1 class="gr" style="margin-top:14px">${i+1}. ${l.t}</h1><div class="card"><b>მიზნები</b><ul>${l.o.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="card">${l.h()}</div><h2 class="gr">მინი ტესტი</h2><div id="q"></div>`;
+ $('#bk').onclick=()=>V.lessons();
+ quiz($('#q'),l.q.map(x=>({...x,o:x.o.slice()})).map(x=>{const c=x.o[x.a];x.o=sh(x.o);x.a=x.o.indexOf(c);return x}),sc=>{$('#q').innerHTML=`<div class="card"><h3>შედეგი: ${sc} / ${l.q.length}</h3><button class="btn" id="fin">${S.lessons[i]?'გაკვეთილი დასრულებულია ✓':'გაკვეთილის დასრულება'}</button> <button class="btn alt" onclick="V.lessons(${i})">ტესტის გამეორება</button></div>`;
+  $('#fin').onclick=()=>{S.lessons[i]=1;act(3);save();V.lessons()}})};
+
+V.vocab=()=>{app.innerHTML=`<h1 class="gr">ლექსიკონი</h1><p class="mut">${W.length} სიტყვა. ♥ — ფავორიტი, ✓ — ნასწავლი.</p><div class="row"><input id="s" placeholder="ძებნა (ბერძნულად ან ქართულად)" style="flex:1;min-width:200px"><select id="c"><option value="">ყველა კატეგორია</option>${CATS.map(c=>`<option>${c}</option>`).join('')}<option value="__f">ფავორიტები</option><option value="__h">რთული სიტყვები</option></select></div><div id="l"></div>`;
+ const draw=()=>{const s=$('#s').value.trim().toLowerCase(),c=$('#c').value;
+  const r=W.filter(w=>(!s||(w.g+w.k+w.p).toLowerCase().includes(s))&&(!c||(c==='__f'?S.fav[w.g]:c==='__h'?S.know[w.g]===0:w.c===c)));
+  $('#l').innerHTML=r.length?r.map(w=>`<div class="card row"><div class="sp"><span class="gr" style="font-size:1.25rem"><b>${w.g}</b></span> <span class="pr">${w.p}</span><div>${w.k} <span class="mut">· ${w.c}</span></div></div>${sp(w.g)}${sp(w.g,1)}<button class="ic ${S.fav[w.g]?'on':''}" data-f="${w.g}">♥</button><button class="ic ${S.learned[w.g]?'on':''}" data-d="${w.g}">✓</button></div>`).join(''):'<p class="mut">ვერაფერი მოიძებნა. სცადე სხვა სიტყვა ან კატეგორია.</p>'};
+ $('#s').oninput=draw;$('#c').onchange=draw;
+ $('#l').onclick=e=>{const f=e.target.closest('[data-f]'),d=e.target.closest('[data-d]');if(f){S.fav[f.dataset.f]=!S.fav[f.dataset.f]||undefined}if(d){const g=d.dataset.d;if(S.learned[g])delete S.learned[g];else{S.learned[g]=1;act()}}if(f||d){save();draw()}};draw()};
+
+V.flash=()=>{let deck=W,i=0;app.innerHTML=`<h1 class="gr">ბარათები</h1><div class="row"><select id="m"><option value="a">ყველა სიტყვა</option><option value="h">რთული სიტყვები</option><option value="n">ჯერ არ ვიცი</option></select><span class="mut" id="ct"></span></div><div id="f"></div>`;
+ const build=()=>{const m=$('#m').value;deck=sh(W.filter(w=>m==='a'||(m==='h'?S.know[w.g]===0:!S.learned[w.g])));i=0;draw()};
+ const draw=()=>{if(!deck.length){$('#f').innerHTML='<p class="mut">ამ კოლექციაში სიტყვები არ არის. აირჩიე სხვა რეჟიმი.</p>';$('#ct').textContent='';return}const w=deck[i];$('#ct').textContent=(i+1)+' / '+deck.length;
+  $('#f').innerHTML=`<div class="flip" id="fl"><div><div class="face"><div class="gr" style="font-size:2rem">${w.g}</div><div class="mut">დააჭირე გადასაბრუნებლად</div></div><div class="face b"><div style="font-size:1.4rem">${w.k}</div><div>${w.p}</div></div></div></div>
+  <div class="row">${sp(w.g)}${sp(w.g,1)}<button class="btn alt" id="pv">←</button><button class="btn alt" id="nx">→</button><button class="btn" id="kn">ვიცი</button><button class="btn alt" id="nk">მეტი პრაქტიკა მჭირდება</button></div>`;
+  $('#fl').onclick=()=>$('#fl').classList.toggle('f');
+  const mv=d=>{i=(i+d+deck.length)%deck.length;draw()};$('#pv').onclick=()=>mv(-1);$('#nx').onclick=()=>mv(1);
+  $('#kn').onclick=()=>{S.know[w.g]=1;S.learned[w.g]=1;act();save();mv(1)};$('#nk').onclick=()=>{S.know[w.g]=0;delete S.learned[w.g];act();save();mv(1)}};
+ $('#m').onchange=build;build()};
+
+V.games=()=>{app.innerHTML=`<h1 class="gr">თამაშები</h1><div class="row"><button class="btn" id="g1">სიტყვების შეწყვილება</button><button class="btn" id="g2">მეხსიერების თამაში</button></div><div id="g"></div>`;
+ $('#g1').onclick=match;$('#g2').onclick=memory;match()};
+function match(){const ws=sh(W.filter(w=>!w.g.includes(' ')||/^(ο|η|το) /.test(w.g))).slice(0,6);let a=null,ok=0,miss=0;const L1=sh(ws),L2=sh(ws);
+ $('#g').innerHTML=`<h2 class="gr">შეარჩიე ბერძნული სიტყვა და მისი ქართული თარგმანი</h2><div class="grid" style="grid-template-columns:1fr 1fr;max-width:560px"><div id="c1">${L1.map(w=>`<button class="opt gr" data-g="${w.g}">${w.g}</button>`).join('')}</div><div id="c2">${L2.map(w=>`<button class="opt" data-k="${w.g}">${w.k}</button>`).join('')}</div></div><p id="r" class="mut">შეცდომები: 0</p>`;
+ $('#g').onclick=e=>{const b=e.target.closest('.opt');if(!b||b.classList.contains('dn'))return;
+  if(b.dataset.g){document.querySelectorAll('#c1 .opt').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');a=b.dataset.g;say(a)}
+  else if(a){if(b.dataset.k===a){document.querySelectorAll(`[data-g="${a}"],[data-k="${a}"]`).forEach(x=>{x.classList.add('good','dn')});ok++;a=null;if(ok===6){act(6);$('#r').innerHTML=`<b>ყოჩაღ! ${miss} შეცდომა.</b>`}}else{miss++;$('#r').textContent='შეცდომები: '+miss}}}}
+function memory(){const ws=sh(W.filter(w=>w.g.length<14)).slice(0,6);const cs=sh(ws.flatMap(w=>[{id:w.g,t:w.g,gr:1},{id:w.g,t:w.k.split(',')[0].split('(')[0]}]));let o=[],ok=0,mv=0;
+ $('#g').innerHTML=`<h2 class="gr">იპოვე წყვილები</h2><div class="gm">${cs.map((c,i)=>`<button class="mc ${c.gr?'gr':''}" data-i="${i}">?</button>`).join('')}</div><p id="r" class="mut">სვლები: 0</p>`;
+ $('#g').onclick=e=>{const b=e.target.closest('.mc');if(!b||o.length>1||b.classList.contains('up')||b.classList.contains('done'))return;const c=cs[+b.dataset.i];b.classList.add('up');b.textContent=c.t;o.push(b);
+  if(o.length===2){mv++;$('#r').textContent='სვლები: '+mv;const[x,y]=o;if(cs[+x.dataset.i].id===cs[+y.dataset.i].id){[x,y].forEach(z=>{z.classList.remove('up');z.classList.add('done')});o=[];if(++ok===6){act(6);$('#r').innerHTML=`<b>ყოჩაღ! ${mv} სვლა.</b>`}}else setTimeout(()=>{o.forEach(z=>{z.classList.remove('up');z.textContent='?'});o=[]},900)}}}
+
+const mk=(q,r,wr)=>{const o=sh([r,...wr]);return{q,o,a:o.indexOf(r)}};
+V.daily=()=>{S.dc=S.dc||{};const seed=[...day()].reduce((a,c)=>a+c.charCodeAt(0)*7,0),ws=[...Array(5)].map((_,i)=>W[(seed+i*11)%W.length]);
+ const oth=(w,n)=>sh(W.filter(x=>x!==w)).slice(0,n).map(x=>x.k);
+ const G=[mk('Εγώ ___ φοιτητής.','είμαι',['είσαι','είναι','είστε']),mk('Εσύ ___ ψωμί;','έχεις',['έχω','έχει','έχουν']),mk('___ παιδί','το',['ο','η','οι'])][seed%3];
+ const it=[G,mk('ქართულად: '+ws[0].g,ws[0].k,oth(ws[0],3)),mk('მოისმინე '+sp(ws[1].g)+' რას ნიშნავს?',ws[1].k,oth(ws[1],3))];
+ app.innerHTML=`<h1 class="gr">დღის გამოწვევა</h1><p class="mut">${S.dc[day()]!==undefined?'დღევანდელი გამოწვევა შესრულებულია: '+S.dc[day()]+' / 3. ხვალ ახალი იქნება.':'5 ახალი სიტყვა, 1 გრამატიკული კითხვა, 1 თარგმანი და 1 მოსმენა.'}</p>
+ <div class="card"><b>დღის 5 სიტყვა</b>${T(ws.map(w=>`<tr><td class="gr">${w.g}</td><td>${w.k}<div class="pr">${w.p}</div></td><td>${sp(w.g)}</td></tr>`).join(''))}</div><div id="q"></div>`;
+ if(S.dc[day()]===undefined)quiz($('#q'),it,sc=>{S.dc[day()]=sc;ws.forEach(w=>S.learned[w.g]=1);act(5);save();$('#q').innerHTML=`<div class="card"><h3>შედეგი: ${sc} / 3</h3><p>5 სიტყვა დაემატა ნასწავლებს.</p></div>`})};
+V.speak=()=>{const PH=[['Γεια σου','გამარჯობა'],['Καλημέρα','დილა მშვიდობისა'],['Ευχαριστώ','გმადლობთ'],['Με λένε Άννα','მე მქვია ანა'],['Έναν καφέ, παρακαλώ','ერთი ყავა, თუ შეიძლება'],['Πόσο κάνει','რა ღირს?']];
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition,nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,;;!?]/g,'').trim();
+ app.innerHTML=`<h1 class="gr">მოსმენა და საუბარი</h1><p class="mut">${SR?'დააჭირე 🎤, თქვი ფრაზა ბერძნულად და ნახე, რა ამოიცნო ბრაუზერმა.':'ამ ბრაუზერში ხმის ამოცნობა მიუწვდომელია (სცადე Chrome ან Edge). ალტერნატივა: მოისმინე ფრაზა 🐢 ნელა, გაიმეორე ხმამაღლა და შეადარე ჩანაწერს.'}</p>`+PH.map((p,i)=>`<div class="card"><div class="row"><div class="sp"><b class="gr" style="font-size:1.2rem">${p[0]}</b><div class="mut">${p[1]}</div></div>${sp(p[0])}${sp(p[0],1)}${SR?`<button class="ic" data-m="${i}" aria-label="ჩაწერა">🎤</button>`:''}</div><div id="r${i}"></div></div>`).join('');
+ app.onclick=e=>{const b=e.target.closest('[data-m]');if(!b||!SR)return;const i=+b.dataset.m,r=new SR;r.lang='el-GR';$('#r'+i).textContent='გისმენ...';
+  r.onresult=ev=>{const t=ev.results[0][0].transcript,a=nz(PH[i][0]).split(/\s+/),h=nz(t).split(/\s+/),m=a.filter(w=>h.includes(w)).length,pc=Math.round(m*100/a.length);$('#r'+i).innerHTML=`<p>ამოცნობილია: <b class="gr">${t}</b> — დამთხვევა ${pc}% ${pc>=80?'✓':'(სცადე ისევ)'}</p>`;act()};
+  r.onerror=()=>{$('#r'+i).textContent='ვერ მოვისმინე. შეამოწმე მიკროფონის ნებართვა და სცადე ისევ.'};r.start()}};
+V.notes=()=>{const fv=W.filter(w=>S.fav[w.g]);app.innerHTML=`<h1 class="gr">ჩემი რვეული</h1><div class="card"><b>პირადი ჩანაწერები</b><textarea id="t" placeholder="ჩაწერე სიტყვები, გრამატიკის წესები ან შენი მაგალითები...">${S.notes}</textarea><p class="mut" id="sv">ინახება ავტომატურად ამ მოწყობილობაზე.</p></div><h2 class="gr">შენახული სიტყვები (♥)</h2>${fv.length?fv.map(w=>`<div class="card row"><div class="sp"><b class="gr">${w.g}</b> <span class="pr">${w.p}</span><div>${w.k}</div></div>${sp(w.g)}</div>`).join(''):'<p class="mut">ჯერ არცერთი. ლექსიკონში დააჭირე ♥-ს და სიტყვა აქ გამოჩნდება.</p>'}`;
+ $('#t').oninput=e=>{S.notes=e.target.value;save()}};
+
+V.prog=()=>{const acc=S.quiz[1]?Math.round(S.quiz[0]*100/S.quiz[1]):0,ss=Object.keys(S.days).length;
+ const B=[['პირველი ბერძნული სიტყვები',nW()>=1],['ანბანის ოსტატი (10/10)',S.alpha>=10],['50 ნასწავლი სიტყვა',nW()>=50],['ყველა გაკვეთილი დასრულებულია',nL()>=L.length],['7 დღე ზედიზედ',streak()>=7]];
+ app.innerHTML=`<h1 class="gr">ჩემი პროგრესი</h1><div class="grid"><div class="card stat"><b>${nL()}/${L.length}</b>გაკვეთილი</div><div class="card stat"><b>${nW()}</b>სიტყვა</div><div class="card stat"><b>${acc}%</b>ტესტების სიზუსტე</div><div class="card stat"><b>${ss}</b>აქტიური დღე</div><div class="card stat"><b>${streak()}</b>მიმდინარე სერია</div><div class="card stat"><b>${level().split(' ')[0]}</b>დონე</div></div>
+ <div class="card"><b>ლექსიკა</b> — ${nW()} / ${W.length}<div class="bar" style="margin-top:8px"><i style="width:${nW()*100/W.length}%"></i></div></div>
+ <h2 class="gr">მედლები</h2><div class="grid">${B.map(b=>`<div class="card badge ${b[1]?'got':''}">${b[1]?'★':'☆'} ${b[0]}</div>`).join('')}</div>
+ <div class="card"><button class="btn alt" id="rs">პროგრესის განულება</button></div>`;
+ $('#rs').onclick=()=>{if(confirm('ყველა პროგრესი წაიშლება. გაგრძელება?')){localStorage.removeItem('yassou');location.reload()}}};
+go('home');
+</script></body></html>
